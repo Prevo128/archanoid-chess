@@ -406,7 +406,7 @@ typedef struct {
     int8_t held_block; /* a hold that ended with a screen change, ignored until released */
     bool synthetic;
     uint8_t stale_replies;
-        /* engine answers that no longer fitted the position, in a row */ /* the event being handled is our own repeat */
+    /* engine answers that no longer fitted the position, in a row */ /* the event being handled is our own repeat */
     uint32_t held_at, held_rep_at, held_seen_at;
     uint8_t intro_landed; /* pieces of the intro that have hit the board */
     bool exit;
