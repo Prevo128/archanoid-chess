@@ -1184,8 +1184,8 @@ void chess_input(ChessState* s, InputKey key, InputType type, uint32_t now) {
             if(type == InputTypeRepeat) return;
         }
     }
-    /* Hold Back leaves the app from any screen, a running game included:
-     * it is saved first, so Continue picks it up right there */
+    /* Hold Back leaves the app at once from any screen, a running game
+     * included: it is saved first, so Continue picks it up right there */
     if(key == InputKeyBack && type == InputTypeLong && s->screen != ScreenExit) {
         bool in_game = s->screen == ScreenGame || s->screen == ScreenPause ||
                        s->screen == ScreenMoves || s->screen == ScreenPromotion;
@@ -1193,7 +1193,9 @@ void chess_input(ChessState* s, InputKey key, InputType type, uint32_t now) {
             s->save_now = true;
         s->holding = s->pre_hold = s->has_premove = false;
         s->hint_request = s->engine_request = false;
-        start_exit(s, now);
+        s->engine_thinking = false;
+        s->engine_gen++; /* a running search is dropped */
+        s->exit = true; /* straight out, no goodbye animation */
         return;
     }
     bool step = arrow ? (type == InputTypePress || type == InputTypeRepeat) :

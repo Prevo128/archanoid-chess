@@ -1,7 +1,7 @@
 # Changelog
 
 ## 1.0
-- Hold Back quits from any screen, a running game included; the game is saved first, so Continue picks it up.
+- Hold Back quits at once from any screen, a running game included; the game is saved first, so Continue picks it up.
 - A watchdog makes sure the computer's turn can never hang: if no search runs when one should, it starts again, and a reply that keeps not fitting the position falls back to a legal move.
 - No firmware flags in the app manifest (catalog requirement).
 - Licensed under the GNU GPL v3.0 or later, so the app and the Prevo-Nano engine stay open in everything built from them.
