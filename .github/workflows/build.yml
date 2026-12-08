@@ -98,7 +98,10 @@ jobs:
             # a release whose tag is no longer part of main (history was rewritten) is replaced
             git fetch --tags --force
             if git merge-base --is-ancestor "$TAG" HEAD 2>/dev/null; then
-              echo "Release $TAG already exists"
+              # same version, newer code: the release gets the fresh builds
+              cp bin/archanoid_chess.fap archanoid_chess_official.fap
+              cp bin/momentum/archanoid_chess.fap archanoid_chess_momentum.fap
+              gh release upload "$TAG" archanoid_chess_official.fap archanoid_chess_momentum.fap --clobber
               exit 0
             fi
             echo "Release $TAG points outside main: replacing it"

@@ -4,7 +4,6 @@ App(
     apptype=FlipperAppType.EXTERNAL,
     entry_point="archanoid_chess_app",
     stack_size=4 * 1024,
-    flags=["UnloadAssetPacks"],
     fap_category="Games",
     fap_icon="icon.png",
     fap_version="1.0",
